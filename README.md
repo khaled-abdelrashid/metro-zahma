@@ -1,8 +1,8 @@
-# Metro Pulse · نبض المترو
+# Metro Zahma · زحمة المترو
 
-How crowded will the Cairo Metro be, and when should you leave? Pick your stations and Metro Pulse gives you a rough answer, in Egyptian Arabic or English.
+How crowded will the Cairo Metro be, and when should you leave? Pick your stations and Metro Zahma gives you a rough answer, in Egyptian Arabic or English. *Zahma* (زحمة) is Egyptian Arabic for crowded.
 
-**Try it:** https://khaled-abdelrashid.github.io/metro-pulse/ (it opens in Arabic, so add `#en` for English)
+**Try it:** https://khaled-abdelrashid.github.io/metro-zahma/ (it opens in Arabic, so add `#en` for English)
 
 This is a prototype. It isn't run by the metro, and it doesn't show live crowds.
 
