@@ -3,15 +3,15 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Metro Pulse</title>
+<title>Metro Zahma, زحمة المترو</title>
 <meta name="claude:search" content="Shows how crowded a Cairo Metro trip will be and the best time to leave, in Egyptian Arabic and English. You pick where you are and where you are going, and a drawn train carriage fills with people to match the hour. Station sign in the line's own colour, tiled wall, day chart you can drag, a stop by stop route, and an interactive map of all 84 stations with a time slider, station cards and old official station counts. Metro crowding and trip planner prototype.">
 <meta name="description" content="المترو زحمة قد إيه، وتتحرك إمتى؟ How crowded is the Cairo Metro, and when should you leave?">
-<meta property="og:title" content="Metro Pulse, نبض المترو">
+<meta property="og:title" content="Metro Zahma, زحمة المترو">
 <meta property="og:description" content="How crowded is the Cairo Metro, and when should you leave? In Arabic and English.">
-<meta property="og:image" content="https://khaled-abdelrashid.github.io/metro-pulse/thumbnail.png">
+<meta property="og:image" content="https://khaled-abdelrashid.github.io/metro-zahma/thumbnail.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="627">
-<meta property="og:url" content="https://khaled-abdelrashid.github.io/metro-pulse/">
+<meta property="og:url" content="https://khaled-abdelrashid.github.io/metro-zahma/">
 <meta property="og:type" content="website">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#1F4E8C">
@@ -59,6 +59,7 @@ h2 { font-size: 21px; font-weight: 600; line-height: 1.35; }
 .top svg { width: 30px; height: 30px; }
 .text-btn { background: none; border: 0; min-height: 48px; padding: 0 4px; font-weight: 500; text-decoration: underline; text-underline-offset: 4px; }
 
+.ask { font-size: 26px; font-weight: 700; line-height: 1.3; padding: 2px 0 12px; }
 .sign { --line: var(--l1); background: var(--line); color: #fff; border-radius: 4px; display: grid; grid-template-columns: minmax(0, 1fr) 56px; }
 .sign button { background: none; border: 0; color: #fff; }
 .sign :focus-visible { outline-color: #fff; outline-offset: -5px; }
@@ -129,6 +130,7 @@ h2 { font-size: 21px; font-weight: 600; line-height: 1.35; }
 .row .mid { padding-block: 6px; } .row .end { text-align: end; font-size: 14px; color: var(--soft); }
 .row .end .t { color: var(--ink); font-size: 16px; font-weight: 500; display: block; }
 .ppl { display: inline-flex; vertical-align: middle; } .ppl svg { width: 11px; height: 18px; fill: none; stroke: var(--soft); stroke-width: 1.3; } .ppl .f { fill: var(--ink); stroke: var(--ink); }
+.skip, .foot .text-btn, .route > .text-btn { padding-inline: 0; }
 .skip { grid-column: 2 / 4; justify-self: start; font-size: 15px; font-weight: 400; color: var(--soft); }
 .tight { display: block; width: fit-content; margin-top: 3px; font-size: 14px; font-weight: 500; background: var(--edge); color: #17202A; padding: 1px 7px; border-radius: 3px; }
 
@@ -138,7 +140,7 @@ h2 { font-size: 21px; font-weight: 600; line-height: 1.35; }
 .tabs button + button { border-inline-start: 0; }
 .tabs button[aria-pressed="true"] { background: var(--c); color: #fff; }
 .tabs :focus-visible { outline-offset: -6px; }
-.all button { all: unset; box-sizing: border-box; cursor: pointer; display: contents; }
+.all button { all: unset; box-sizing: border-box; cursor: pointer; grid-column: 1 / -1; display: grid; grid-template-columns: 26px minmax(0, 1fr) auto; gap: 2px 12px; align-items: center; min-height: 48px; position: relative; }
 .all .row:hover { background: var(--press); } .all .row:has(:focus-visible) { outline: 3px solid var(--ink); }
 .all .row b { font-weight: 400; } .all .row.on b { font-weight: 700; }
 .br { font-weight: 600; font-size: 16px; padding: 16px 0 6px; break-after: avoid; }
@@ -182,7 +184,7 @@ h2 { font-size: 21px; font-weight: 600; line-height: 1.35; }
 .legend { list-style: none; margin: 0; padding: 0; display: grid; gap: 4px; font-size: 14px; color: var(--soft); } .legend li { display: flex; gap: 8px; }
 #full { width: 100%; height: 100dvh; max-height: none; border-radius: 0; margin: 0; }
 #full[open] { display: block; } #full .map { margin: 0; height: 100%; padding: 10px; grid-template-rows: minmax(0, 1fr) auto; } #full .frame { height: auto; min-height: 0; } #full .legend { display: none; }
-@media (max-width: 899px) { .card { grid-area: 1 / 1; align-self: end; margin: 8px; z-index: 1; max-height: calc(100% - 16px); overflow-y: auto; } .card.idle { display: none; } }
+@media (max-width: 899px) { .tools { grid-auto-flow: column; } .tools button + button { border-top: 0; border-inline-start: 1px solid var(--rule); } .card { grid-area: 1 / 1; align-self: end; margin: 8px; z-index: 1; max-height: calc(100% - 16px); overflow-y: auto; } .card.idle { display: none; } }
 @media (min-width: 900px) {
   .map { grid-template-columns: minmax(0, 1fr) 350px; grid-template-rows: auto auto 1fr; gap: 18px 28px; } .frame { grid-area: 1 / 1 / 4 / 2; height: 720px; }
   .scrub { grid-area: 1 / 2; } .card { grid-area: 2 / 2; align-self: start; } .legend { grid-area: 3 / 2; align-self: start; }
@@ -209,7 +211,7 @@ dialog header { display: flex; justify-content: space-between; align-items: cent
 @media (max-width: 599px) { dialog { margin: auto 0 0; border-radius: 8px 8px 0 0; } }
 @media (min-width: 760px) {
   .stage { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 0 48px; align-items: center; padding-block: 8px 0; }
-  .level { padding-block: 22px 26px; }
+  .ask { font-size: 32px; padding: 6px 0 8px; } .level { padding-block: 22px 26px; }
   #car { height: 216px; }
   .all { columns: 3; column-gap: 36px; } .all > li { break-inside: avoid; }
   .more { display: none; } .all.cut > li:nth-child(n) { display: grid; } .all.cut > li.br { display: block; }
@@ -234,12 +236,13 @@ dialog header { display: flex; justify-content: space-between; align-items: cent
 </svg>
 
 <main>
-<section class="platform" aria-label="Metro Pulse">
+<section class="platform" aria-label="Metro Zahma">
   <div class="in">
     <div class="top">
-      <h1><svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="6" fill="#1F4E8C"/><path d="M7 24V9l9 9 9-9v15" fill="none" stroke="#fff" stroke-width="4" stroke-linejoin="round"/></svg><span id="title">نبض المترو</span></h1>
+      <h1><svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="6" fill="#1F4E8C"/><path d="M7 24V9l9 9 9-9v15" fill="none" stroke="#fff" stroke-width="4" stroke-linejoin="round"/></svg><span id="title">زحمة المترو</span></h1>
       <button type="button" class="text-btn" id="lang" lang="en">English</button>
     </div>
+    <p class="ask" id="ask">المترو زحمة؟</p>
     <div class="stage">
       <div>
         <div class="sign" id="sign">
@@ -426,7 +429,7 @@ dialog header { display: flex; justify-content: space-between; align-items: cent
   const LN = ["", "الأول", "التاني", "التالت"];
   const T = {
     ar: {
-      title: "نبض المترو", other: "English", from: "من", to: "إلى", toNone: "رايح فين؟ (لو حابب)",
+      title: "زحمة المترو", ask: "المترو زحمة؟", other: "English", from: "من", to: "إلى", toNone: "رايح فين؟ (لو حابب)",
       pickFrom: "هتركب منين؟", pickTo: "رايح فين؟", close: "اقفل", search: "اكتب اسم المحطة", none: "مالقيناش محطة بالاسم ده. جرّب تكتبه بطريقة تانية.", noDest: "عايز أعرف المحطة دي بس",
       swap: "اعكس المشوار", less: "قبلها بنص ساعة", plus: "بعدها بنص ساعة", now: "دلوقتي", day: "اليوم", today: "النهارده", tomorrow: "بكرة",
       days: ["الحد", "الاتنين", "التلات", "الأربع", "الخميس", "الجمعة", "السبت"],
@@ -460,14 +463,14 @@ dialog header { display: flex; justify-content: space-between; align-items: cent
       parts: [["الحسبة", "الزحمة = الساعة × زحمة المحطة × اتجاه الذروة × الخط. بتطلع رقم من ٠ لـ١٠٠: تحت ٣٠ رايق، ومن ٣٠ نص نص، ومن ٥٥ زحمة، ومن ٧٨ زحمة أوي."],
         ["الساعة", "الأيام العادية غير ليلة الخميس، وغير الجمعة وقت الصلاة، وغير السبت، ورمضان قبل الفطار غير بعده. كل ده تقديرنا، بس ذروة الصبح والعصر طلعت قريبة من استبيان اتعمل على الأسر سنة ٢٠٠٢."],
         ["زحمة المحطة", "في الخط الأول والتاني بناخد الجذر التربيعي لعدد اللي بيدخلوا ويخرجوا في اليوم، ونقارنه بأزحم محطة، وهي عزبة النخل. السادات والشهداء واخدين أعلى رقم، عشان كان فيهم حوالي ٥٨٠ ألف تبديل بين الخطين كل يوم. الخط التالت تخمين."],
-        ["اتجاه الذروة", "الصبح المحطات البعيدة أزحم، والعصر وسط البلد أزحم. والقطر اللي رايح وسط البلد بيبقى أزحم الصبح."],
+        ["اتجاه الذروة", "الصبح المحطات البعيدة أزحم، والعصر وسط البلد أزحم. والقطر اللي رايح وسط البلد بيبقى أزحم الصبح. عشان كده ممكن تلاقي محطة أهدى في مشوارك من الخريطة."],
         ["الجامعات", "بنزوّد الزحمة شوية مع أول المحاضرات وآخرها في أيام الدراسة."],
         ["المشوار", "بناخد متوسط الزحمة في كل محطة وقت ما توصلها، وبنحسب دقيقتين لكل محطة و٥ دقايق لكل تبديل. ولو اخترت محطة تبديل لوحدها، بناخد الخط الأزحم فيها."],
         ["المصادر", "أعداد الركاب من الهيئة القومية للأنفاق، منشورة في <a href=\"https://openjicareport.jica.go.jp/pdf/12001707_03.pdf\" target=\"_blank\" rel=\"noopener\">تقرير جايكا عن الخط الرابع</a> (ص 2-53 و2-54). استبيان ٢٠٠٢ من <a href=\"https://openjicareport.jica.go.jp/pdf/11922895_03.pdf\" target=\"_blank\" rel=\"noopener\">تقرير جايكا عن القاهرة الكبرى</a> (ص 3-49 و3-50). ركاب كل خط من الهيئة القومية للأنفاق، ونشرها <a href=\"https://www.egyin.com/article/116481/%D8%A3%D9%83%D8%AB%D8%B1-%D9%85%D9%86-2-%D9%85%D9%84%D9%8A%D8%A7%D8%B1-%D8%B1%D8%A7%D9%83%D8%A8-%D8%B3%D9%86%D9%88%D9%8A%D9%8B%D8%A7-%D9%84%D9%88%D8%B3%D8%A7%D8%A6%D9%84\" target=\"_blank\" rel=\"noopener\">إيجي إن</a> (أبريل ٢٠٢٦). تواريخ الافتتاح من <a href=\"https://urbanrail.net/af/cairo/cairo.htm\" target=\"_blank\" rel=\"noopener\">UrbanRail</a>. ترتيب المحطات من موقع محافظة القاهرة. ألوان الخطوط من <a href=\"https://transportforcairo.com/wp-content/uploads/2026/11/TfC_Cairo-Metro-Map-Line-3_2021.pdf\" target=\"_blank\" rel=\"noopener\">خريطة الشبكة</a> (٢٠٢١)، بس الخريطة اللي هنا مرسومة من الأول ومش بمقياس رسم. مواعيد الشتا زي ما اتنشرت في أكتوبر ٢٠٢٦."]],
       dark: "الوضع الليلي", light: "الوضع النهاري", am: "ص", pm: "م"
     },
     en: {
-      title: "Metro Pulse", other: "العربية", from: "From", to: "To", toNone: "Where to? (optional)",
+      title: "Metro Zahma", ask: "Is the metro crowded?", other: "العربية", from: "From", to: "To", toNone: "Where to? (optional)",
       pickFrom: "Where are you getting on?", pickTo: "Where are you headed?", close: "Close", search: "Type a station name", none: "We can’t find that station. Try another spelling.", noDest: "Just show me this station",
       swap: "Reverse the trip", less: "Half an hour earlier", plus: "Half an hour later", now: "Now", day: "Day", today: "Today", tomorrow: "Tomorrow",
       days: ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"],
@@ -496,12 +499,12 @@ dialog header { display: flex; justify-content: space-between; align-items: cent
       line: n => `Line ${n}`, lineh: t => `Every station at ${t}`, linep: "Tap the station you’re getting on at.", more: n => `Show all ${n} stations`, fewer: "Show fewer",
       trunk: "Before the line splits", north: "Towards Rod El Farag Corridor", south: "Towards Cairo University", hub: n => `Change here for Line ${n}`,
       howh: "How do we work out the crowds?",
-      howp: ["We couldn’t find anyone publishing live metro crowds, so everything here is a rough estimate.", "<b>Lines 1 and 2</b> use the number of people who went in and out of each station, counted by the National Authority for Tunnels. The counts are old, from around 2005/06, before Line 3 opened. They tell you which stations are busier than others, but not how many people ride today.", "<b>Line 3</b> is a guess, because we couldn’t find counts for its stations.", "The counts are for stations, so they can’t tell you how full the train itself is. This site is a prototype and isn’t run by the metro."],
+      howp: ["We couldn’t find anyone publishing live metro crowds, so everything here is a rough estimate.", "<b>Lines 1 and 2</b> use the number of people who went in and out of each station, counted by the National Authority for Tunnels. The counts are old, from around 2005/06, before Line 3 opened. They tell you which stations are busier than others, but not how many people ride today.", "<b>Line 3</b> is a guess, because we couldn’t find counts for its stations.", "The counts are for stations, so they can’t tell you how full the train itself is. This site is a prototype and isn’t run by the metro.", "“Zahma” (<bdi lang=\"ar\">زحمة</bdi>) is Egyptian Arabic for crowded."],
       calc: "Want the exact sums?",
       parts: [["The sum", "Crowd = time of day × station × rush direction × line. It comes out between 0 and 100. Under 30 is quiet, from 30 is not bad, from 55 is crowded and from 78 is packed."],
         ["Time of day", "Ordinary weekdays, Thursday nights, Fridays around prayer, Saturdays, and Ramadan before and after iftar each get their own pattern. We estimated these, though the morning and afternoon rush come out close to a 2002 household survey."],
         ["Station", "On Lines 1 and 2 we take the square root of the daily entries and exits and compare it with the busiest station, Ezbet El Nakhl. Sadat and Al-Shohadaa get the top value, because people changed between the two lines there about 580,000 times a day. Line 3 is a guess."],
-        ["Rush direction", "Stations far from downtown are busier in the morning, and downtown is busier in the afternoon. Trains heading downtown are fuller in the morning."],
+        ["Rush direction", "Stations far from downtown are busier in the morning, and downtown is busier in the afternoon. Trains heading downtown are fuller in the morning. That’s why a station can look calmer on your trip than on the map."],
         ["Universities", "We add a bit when lectures start and finish on weekdays."],
         ["Trips", "We average the crowd at each stop when you’d get there, allowing 2 minutes a stop and 5 for each change. If you pick just one interchange, we use its busier line."],
         ["Sources", "Station counts are from the National Authority for Tunnels, printed in <a href=\"https://openjicareport.jica.go.jp/pdf/12001707_03.pdf\" target=\"_blank\" rel=\"noopener\">JICA’s Line 4 report</a> (pages 2-53 and 2-54). The 2002 survey is in <a href=\"https://openjicareport.jica.go.jp/pdf/11922895_03.pdf\" target=\"_blank\" rel=\"noopener\">JICA’s Greater Cairo report</a> (pages 3-49 and 3-50). Riders per line are from the National Authority for Tunnels, reported by <a href=\"https://www.egyin.com/article/116481/%D8%A3%D9%83%D8%AB%D8%B1-%D9%85%D9%86-2-%D9%85%D9%84%D9%8A%D8%A7%D8%B1-%D8%B1%D8%A7%D9%83%D8%A8-%D8%B3%D9%86%D9%88%D9%8A%D9%8B%D8%A7-%D9%84%D9%88%D8%B3%D8%A7%D8%A6%D9%84\" target=\"_blank\" rel=\"noopener\">EgyIn</a> (April 2026). Opening dates are from <a href=\"https://urbanrail.net/af/cairo/cairo.htm\" target=\"_blank\" rel=\"noopener\">UrbanRail</a>, and station order is from the Cairo governorate’s site. Line colours follow the <a href=\"https://transportforcairo.com/wp-content/uploads/2026/11/TfC_Cairo-Metro-Map-Line-3_2021.pdf\" target=\"_blank\" rel=\"noopener\">network map</a> (2021), but the map here is drawn from scratch and isn’t to scale. Winter hours are as published in October 2026."]],
@@ -643,13 +646,13 @@ dialog header { display: flex; justify-content: space-between; align-items: cent
 
   const S = { from: "Giza", to: "Attaba", lang: "ar", theme: "", tab: 0, live: true, openStops: false, openAll: false, ram: isRamadan() };
   try {
-    const o = JSON.parse(localStorage.getItem("metro-pulse-4") || "null");
+    const o = JSON.parse(localStorage.getItem("metro-zahma") || "null");
     if (o && WHERE[o.from]) { S.from = o.from; S.to = WHERE[o.to] && o.to !== o.from ? o.to : ""; S.lang = o.lang === "en" ? "en" : "ar"; S.theme = o.theme || ""; }
   } catch (e) {}
   Object.assign(S, cairoNow());
   const hashLang = () => (location.hash === "#ar" ? "ar" : location.hash === "#en" ? "en" : "");
   S.lang = hashLang() || S.lang;
-  const save = () => { try { localStorage.setItem("metro-pulse-4", JSON.stringify({ from: S.from, to: S.to, lang: S.lang, theme: S.theme })); } catch (e) {} };
+  const save = () => { try { localStorage.setItem("metro-zahma", JSON.stringify({ from: S.from, to: S.to, lang: S.lang, theme: S.theme })); } catch (e) {} };
 
   const $ = id => document.getElementById(id);
   const D = x => (S.lang === "ar" ? String(x).replace(/\d/g, d => "٠١٢٣٤٥٦٧٨٩"[d]) : String(x));
@@ -939,8 +942,9 @@ dialog header { display: flex; justify-content: space-between; align-items: cent
   let said = 0;
   function render() {
     const t = T[S.lang], root = document.documentElement, now = cairoNow();
+    const was = document.activeElement, box = was && was.closest("#all, #tabs, #route, #advice, #howin"), hot = "button, a, summary", nth = box ? [...box.querySelectorAll(hot)].indexOf(was) : -1;
     root.lang = S.lang; root.dir = S.lang === "ar" ? "rtl" : "ltr"; if (S.theme) root.dataset.theme = S.theme;
-    document.title = S.lang === "ar" ? "نبض المترو" : "Metro Pulse";
+    document.title = t.title; $("ask").textContent = t.ask;
     $("title").textContent = t.title; const lb = $("lang"); lb.textContent = t.other; lb.lang = S.lang === "ar" ? "en" : "ar";
 
     const A = WHERE[S.from], B = WHERE[S.to], h = S.slot / 2;
@@ -956,11 +960,11 @@ dialog header { display: flex; justify-content: space-between; align-items: cent
     $("swap").disabled = !B; $("swap").setAttribute("aria-label", t.swap);
 
     $("day").setAttribute("aria-label", t.day);
-    $("day").innerHTML = `<option value="now">${t.now}</option>` + [0, 1, 2, 3, 4, 5, 6].map(i => { const d = (now.day + i) % 7; return `<option value="${d}">${i > 1 ? t.days[d] : i ? t.tomorrow : t.today}</option>`; }).join("");
+    const days = `<option value="now">${t.now}</option>` + [0, 1, 2, 3, 4, 5, 6].map(i => { const d = (now.day + i) % 7; return `<option value="${d}">${i > 1 ? t.days[d] : i ? t.tomorrow : t.today}</option>`; }).join("");
+    if ($("day").dataset.h !== days) { $("day").innerHTML = days; $("day").dataset.h = days; }
     $("day").value = S.live ? "now" : S.day; $("time").innerHTML = bdi(whenText());
     $("less").setAttribute("aria-label", t.less); $("plus").setAttribute("aria-label", t.plus);
     $("less").disabled = S.slot <= FIRST; $("plus").disabled = S.slot >= LAST;
-    
 
     $("lv").textContent = t.levels[lv][0]; $("feel").textContent = t.levels[lv][1]; const used = rt ? [...new Set(rt.legs.map(g => g[0].l))] : [lead];
     $("est").textContent = t.est[!used.includes(3) ? "real" : used.length === 1 ? "guess" : "mix"]; $("howlink").textContent = t.how;
@@ -972,6 +976,7 @@ dialog header { display: flex; justify-content: space-between; align-items: cent
     const open = $("howin").querySelector("details")?.open;
     $("howin").innerHTML = `<h2>${t.howh}</h2>${t.howp.map(p => `<p>${p}</p>`).join("")}<details ${open ? "open" : ""}><summary>${t.calc}</summary><dl>${t.parts.map(x => `<div><dt>${x[0]}</dt><dd>${x[1]}</dd></div>`).join("")}</dl></details><div class="foot"><button type="button" class="text-btn" id="theme">${isDark() ? t.light : t.dark}</button></div>`;
     $("theme").addEventListener("click", () => { S.theme = isDark() ? "light" : "dark"; render(); $("theme").focus(); });
+    if (box && !was.isConnected) { const b = box.querySelectorAll(hot); if (b.length) b[Math.min(nth, b.length - 1)].focus({ preventScroll: true }); }
     clearTimeout(said); said = setTimeout(() => { $("live").textContent = `${whenText()}. ${t.levels[lv].join(". ")}`; }, 700);
     save();
   }
@@ -1041,7 +1046,9 @@ dialog header { display: flex; justify-content: space-between; align-items: cent
   $("from").addEventListener("click", () => openPicker("from")); $("to").addEventListener("click", () => openPicker("to"));
   $("swap").addEventListener("click", () => { [S.from, S.to] = [S.to, S.from]; S.tab = 0; render(); });
   $("day").addEventListener("change", e => { if (e.target.value === "now") return goLive(); S.day = +e.target.value; S.live = S.closed = false; render(); });
-  $("less").addEventListener("click", () => setSlot(S.slot - 1)); $("plus").addEventListener("click", () => setSlot(S.slot + 1));
+  // From a live time like 4:12, the buttons go to 4:00 and 4:30. Just after midnight still counts as the night before.
+  const clockAt = () => { const m = startMin(); return (S.live && !S.closed && m < 315 ? m + 1440 : m) / 30; };
+  $("less").addEventListener("click", () => setSlot(Math.ceil(clockAt()) - 1)); $("plus").addEventListener("click", () => setSlot(Math.floor(clockAt()) + 1));
   $("slide").addEventListener("input", e => setSlot(+e.target.value));
   $("ram").addEventListener("change", e => { S.ram = e.target.checked; render(); });
   $("more").addEventListener("click", () => { S.openAll = !S.openAll; render(); });
